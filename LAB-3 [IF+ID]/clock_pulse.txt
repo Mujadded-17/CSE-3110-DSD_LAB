@@ -1,0 +1,21 @@
+const int clockPin = 8;
+
+void setup() {
+  pinMode(clockPin, OUTPUT);
+  digitalWrite(clockPin, LOW);
+
+  Serial.begin(9600);
+  Serial.println("Send 'c' to generate one clock pulse");
+}
+
+void loop() {
+  if (Serial.available()) {
+    char cmd = Serial.read();
+    if (cmd == 'c') {
+      digitalWrite(clockPin, HIGH);
+      delay(5);      // pulse width
+      digitalWrite(clockPin, LOW);
+      Serial.println("Clock pulse generated");
+    }
+  }
+}

@@ -1,0 +1,82 @@
+module pc (
+    input [31:0] npc,
+    output reg [31:0] pc_out
+);
+    always @(npc) begin
+        pc_out <= npc; 
+    end
+endmodule
+
+module instruction_memory (
+    input [31:0] addr,
+    output [31:0] instruction
+);
+    reg [31:0] rom [63:0];
+
+    initial begin
+        rom[0] = 32'h20020005;
+        rom[1] = 32'h2003000C; 
+        rom[2] = 32'h00432020; 
+        rom[3] = 32'hAC040000; 
+        rom[4] = 32'h00000000; 
+        rom[5] = 32'h08600400; 
+        rom[6] = 32'hA000430C; 
+        rom[7] = 32'hABCDEF00; 
+    end
+
+    assign instruction = rom[addr[7:0]]; 
+endmodule
+
+module mips_im_top;
+    reg [31:0] next_pc;
+    wire [31:0] current_pc;
+    wire [31:0] inst_out;
+
+    pc PC_UNIT (
+        .npc(next_pc),
+        .pc_out(current_pc)
+    );
+
+    instruction_memory IM_UNIT (
+        .addr(current_pc),
+        .instruction(inst_out)
+    );
+
+    initial begin
+        $display("Time\t PC_Address\t Instruction");
+        $display("------------------------------------------");
+        
+        next_pc = 0;
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+
+        next_pc = 1; 
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+
+        next_pc = 2;
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+        
+        next_pc = 3;
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+        
+        next_pc = 4;
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+        
+        next_pc = 5;
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+        
+        next_pc = 6;
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+        
+        next_pc = 7;
+        #10;
+        $display("%0t\t\t %h\t %h", $time, current_pc, inst_out);
+        #10 $finish;
+    end
+endmodule
